@@ -80,12 +80,13 @@ def augment_dataset(
         copy = X.copy()
         for i in range(len(copy)):
             choice = rng.integers(0, 3)
+            transform_seed = int(rng.integers(0, 2**32))
             if choice == 0:
-                copy[i] = add_gaussian_noise(copy[i], sigma=noise_sigma, seed=None)
+                copy[i] = add_gaussian_noise(copy[i], sigma=noise_sigma, seed=transform_seed)
             elif choice == 1:
-                copy[i] = random_scaling(copy[i], sigma=scale_sigma, seed=None)
+                copy[i] = random_scaling(copy[i], sigma=scale_sigma, seed=transform_seed)
             else:
-                copy[i] = time_warp(copy[i], sigma=warp_sigma, seed=None)
+                copy[i] = time_warp(copy[i], sigma=warp_sigma, seed=transform_seed)
         X_aug.append(copy)
         y_aug.append(y.copy())
 

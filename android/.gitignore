@@ -1,0 +1,9 @@
+.kotlin/
+.gradle/
+/build/
+/app/build/
+/local.properties
+/app/GaitApp.podspec
+/iosApp/Pods/
+/iosApp/GaitAuth.xcworkspace/
+xcuserdata/

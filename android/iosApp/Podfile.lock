@@ -1,0 +1,47 @@
+PODS:
+  - GaitApp (0.2.0):
+    - TensorFlowLiteObjC (= 2.17.0)
+    - TensorFlowLiteObjC/CoreML (= 2.17.0)
+    - TensorFlowLiteObjC/Metal (= 2.17.0)
+  - TensorFlowLiteC (2.17.0):
+    - TensorFlowLiteC/Core (= 2.17.0)
+  - TensorFlowLiteC/Core (2.17.0)
+  - TensorFlowLiteC/CoreML (2.17.0):
+    - TensorFlowLiteC/Core
+  - TensorFlowLiteC/Metal (2.17.0):
+    - TensorFlowLiteC/Core
+  - TensorFlowLiteObjC (2.17.0):
+    - TensorFlowLiteObjC/Core (= 2.17.0)
+  - TensorFlowLiteObjC/Core (2.17.0):
+    - TensorFlowLiteC (= 2.17.0)
+    - TensorFlowLiteObjC/Privacy (= 2.17.0)
+  - TensorFlowLiteObjC/CoreML (2.17.0):
+    - TensorFlowLiteC/CoreML (= 2.17.0)
+    - TensorFlowLiteObjC/Core (= 2.17.0)
+    - TensorFlowLiteObjC/Privacy (= 2.17.0)
+  - TensorFlowLiteObjC/Metal (2.17.0):
+    - TensorFlowLiteC/Metal (= 2.17.0)
+    - TensorFlowLiteObjC/Core (= 2.17.0)
+    - TensorFlowLiteObjC/Privacy (= 2.17.0)
+  - TensorFlowLiteObjC/Privacy (2.17.0)
+
+DEPENDENCIES:
+  - GaitApp (from `../app`)
+
+SPEC REPOS:
+  trunk:
+    - TensorFlowLiteC
+    - TensorFlowLiteObjC
+
+EXTERNAL SOURCES:
+  GaitApp:
+    :path: "../app"
+
+SPEC CHECKSUMS:
+  GaitApp: 7cb20616c68e9eea3685d01d35dd1226d2713091
+  TensorFlowLiteC: eac6d689a8d391d1b202dc59e3d9165ba64aaf73
+  TensorFlowLiteObjC: 72e1fa903465cd6a8d3d614c1474c5aad7635bb7
+
+PODFILE CHECKSUM: 331c9cf32433104ff67360b17cdc10f317024a7c
+
+COCOAPODS: 1.17.0

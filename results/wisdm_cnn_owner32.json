@@ -1,0 +1,40 @@
+{
+  "owner": "32",
+  "trial": "wisdm_control.json",
+  "training_seed": 1596387605,
+  "tensorflow": "2.21.0",
+  "input": {
+    "shape": [
+      1,
+      200,
+      3
+    ],
+    "dtype": "float32",
+    "channels": [
+      "ax",
+      "ay",
+      "az"
+    ],
+    "sample_rate_hz": 20,
+    "window_seconds": 10.0
+  },
+  "output": {
+    "shape": [
+      1,
+      1
+    ],
+    "dtype": "float32",
+    "threshold": 0.9999762177467346
+  },
+  "bytes": 209436,
+  "parity": {
+    "test_windows": 166,
+    "owner_test_windows": 22,
+    "max_abs_score_error": 9.313225746154785e-09,
+    "mean_abs_score_error": 1.8369799924841233e-10,
+    "score_tolerance": 1e-05,
+    "decision_disagreement_indices": [],
+    "tflite_far": 0.0,
+    "tflite_frr": 0.045454545454545456
+  }
+}

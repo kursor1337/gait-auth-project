@@ -89,3 +89,11 @@ def test_augment_dataset_expands_by_factor():
 if __name__ == "__main__":
     import pytest
     raise SystemExit(pytest.main([__file__, "-v"]))
+
+
+def test_augmentation_seed_controls_transform_parameters():
+    X = np.random.default_rng(2).normal(size=(10, 250, 6))
+    y = np.arange(len(X))
+    first, _ = augment_dataset(X, y, factor=2, seed=17)
+    second, _ = augment_dataset(X, y, factor=2, seed=17)
+    np.testing.assert_array_equal(first, second)

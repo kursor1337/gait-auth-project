@@ -109,3 +109,64 @@ DataFrame schema, so nothing downstream changes.
 Model training/evaluation, XAI integration (Grad-CAM/SHAP), and the
 sampling-rate-vs-energy trade-off analysis are scoped for Semester 3 and
 are out of scope here.
+
+## Semester 3 control experiment on WISDM
+
+Run the owner-verification comparison with the local WISDM raw file:
+
+```bash
+python -m scripts.evaluate_wisdm --output results/wisdm_control.json
+```
+
+The script divides each participant's samples in file order into 60/20/20
+blocks before preprocessing. It splits runs at clock resets and gaps above
+150 ms, interpolates each run to 20 Hz, and extracts 10 s accelerometer windows
+with a 5 s stride. Low-pass filtering and normalization use only the samples
+inside each window. Owners are sampled from subjects with usable windows in all
+three blocks. Each owner has disjoint stranger identities for training,
+validation, and testing.
+
+The three configurations share the same splits. The comparison measures the
+effect of augmentation within CNN-LSTM and compares the augmented CNN-LSTM to
+a 1D CNN with global average pooling. The validation threshold maximizes
+balanced accuracy. The JSON records both raw and balanced test accuracy,
+ROC-AUC, FAR and FRR by owner, along with their means and standard deviations.
+Within a test block, overlapping windows give correlated predictions. The
+experiment measures window-level performance within WISDM recordings.
+
+## Temporal Grad-CAM
+
+```bash
+python -m scripts.explain_wisdm --owner 32
+```
+
+This command retrains the recorded WISDM trial and plots the first test window
+in each observed outcome category. Shading indicates positive Grad-CAM
+evidence for the predicted class, using gradients of the signed owner logit
+with respect to the last convolutional layer. The maps are normalized per
+window and describe temporal attribution across the combined channels.
+
+## TensorFlow Lite export
+
+```bash
+python -m scripts.export_wisdm_tflite --owner 32
+```
+
+The exporter retrains the recorded augmented 1D CNN trial, then checks
+scores and accept/reject decisions against Keras on every held-out test
+window. It writes a float32 model using built-in TensorFlow Lite operators
+and a JSON file containing the owner-specific threshold and parity results.
+
+The model accepts one preprocessed accelerometer window of shape
+`[1, 200, 3]` in `ax, ay, az` order. The host resamples continuous
+recordings to 20 Hz, applies a fourth-order zero-phase Butterworth
+low-pass filter at 8 Hz per 10-second window, and computes the per-axis
+z-score in that window with epsilon `1e-8`. The model returns a scalar
+owner score. The host accepts at or above the threshold in the JSON file.
+
+## Android and iOS prototype
+
+The Kotlin Multiplatform app shares its Compose screen, preprocessing and
+KTensorFlow inference between Android and iOS. The Android foreground
+service and iOS Core Motion session use platform-specific adapters.
+See [mobile build and usage](android/README.md).

@@ -1,8 +1,40 @@
+# Local environments and Python caches
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.env
+.env.*
+!.env.example
 
-# Downloaded datasets — see data/README.md for how to re-fetch them
-data/wisdm/
-data/uci_har/
+# IDE and OS files
+.idea/
+*.iml
+.DS_Store
+
+# Downloaded datasets and device recordings
+/data/wisdm/
+/data/uci_har/
+/data/mobile/
+/recordings/
+/gait-*.csv
+/results/mobile_comparison/
+
+# Locally signed or generated mobile packages
+*.apk
+*.aab
+*.ipa
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Local copies of thesis material and agent notes
+/Interim_Report_Semester2.docx
+/CLAUDE.md
